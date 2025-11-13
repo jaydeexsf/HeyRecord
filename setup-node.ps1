@@ -64,26 +64,52 @@ if (-not (Test-Path "package.json")) {
     exit 1
 }
 
-# Step 5: Install root dependencies if missing
+# Step 5: Install all dependencies
+$originalDir = Get-Location
+
+# Install root dependencies if missing
 if (-not (Test-Path "node_modules")) {
     Write-Host "Root node_modules not found. Installing..." -ForegroundColor Yellow
     & "$nodeDir\npm.cmd" install
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed to install root dependencies" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "✓ Root dependencies installed" -ForegroundColor Green
+} else {
+    Write-Host "✓ Root dependencies already installed" -ForegroundColor Green
 }
 
-# Step 6: Install backend dependencies if missing
+# Install backend dependencies if missing
 if (-not (Test-Path "backend\node_modules")) {
     Write-Host "Backend node_modules not found. Installing..." -ForegroundColor Yellow
     Set-Location backend
     & "$nodeDir\npm.cmd" install
-    Set-Location ..
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed to install backend dependencies" -ForegroundColor Red
+        Set-Location $originalDir
+        exit 1
+    }
+    Set-Location $originalDir
+    Write-Host "✓ Backend dependencies installed" -ForegroundColor Green
+} else {
+    Write-Host "✓ Backend dependencies already installed" -ForegroundColor Green
 }
 
-# Step 7: Install frontend dependencies if missing
+# Install frontend dependencies if missing
 if (-not (Test-Path "frontend\node_modules")) {
     Write-Host "Frontend node_modules not found. Installing..." -ForegroundColor Yellow
     Set-Location frontend
     & "$nodeDir\npm.cmd" install
-    Set-Location ..
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed to install frontend dependencies" -ForegroundColor Red
+        Set-Location $originalDir
+        exit 1
+    }
+    Set-Location $originalDir
+    Write-Host "✓ Frontend dependencies installed" -ForegroundColor Green
+} else {
+    Write-Host "✓ Frontend dependencies already installed" -ForegroundColor Green
 }
 
 # Step 8: Run the project

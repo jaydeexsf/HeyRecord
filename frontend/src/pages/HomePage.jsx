@@ -16,7 +16,7 @@ import {
   faClock,
   faEye,
   faUsers,
-  faTrendingUp,
+  faChartLine,
   faStar
 } from '@fortawesome/free-solid-svg-icons';
 import { generateDummyVideos } from '../utils/dummyData';
@@ -229,7 +229,7 @@ const HomePage = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-400">Trending</p>
                     <p className="text-2xl font-bold text-black dark:text-white">{trendingVideos.length}</p>
                   </div>
-                  <FontAwesomeIcon icon={faTrendingUp} className="text-2xl text-gray-400 dark:text-gray-600" />
+                  <FontAwesomeIcon icon={faChartLine} className="text-2xl text-gray-400 dark:text-gray-600" />
                 </div>
               </div>
             </div>

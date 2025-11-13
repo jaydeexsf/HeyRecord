@@ -4,51 +4,76 @@
 
 @layer base {
   * {
-    @apply border-gray-200 dark:border-gray-800;
+    @apply border-gray-200/30 dark:border-gray-800/30;
   }
   body {
-    @apply bg-white dark:bg-black text-gray-900 dark:text-white;
+    @apply bg-gradient-to-br from-gray-50 via-slate-50 to-gray-100 dark:from-gray-950 dark:via-slate-950 dark:to-gray-900 text-gray-900 dark:text-gray-100;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size: 14px;
   }
+  h1 { @apply text-xl font-bold; }
+  h2 { @apply text-lg font-semibold; }
+  h3 { @apply text-base font-semibold; }
+  h4 { @apply text-sm font-medium; }
 }
 
 @layer components {
-  /* OnRender.com style button - no border radius, loader inside */
+  /* Glassmorphism card */
+  .glass {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-2xl border border-gray-200/50 dark:border-gray-800/50 shadow-2xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/90 dark:bg-gray-900/90 backdrop-blur-3xl border border-white/30 dark:border-gray-700/30 shadow-2xl;
+  }
+
+  /* Modern gradient buttons */
   .btn-primary {
-    @apply bg-black dark:bg-white text-white dark:text-black px-6 py-3 font-medium transition-all duration-200 hover:opacity-90 active:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed;
-    border-radius: 0;
+    @apply bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
   }
 
   .btn-secondary {
-    @apply bg-white dark:bg-black text-black dark:text-white border border-black dark:border-white px-6 py-3 font-medium transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-900 active:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed;
-    border-radius: 0;
+    @apply glass-strong text-emerald-600 dark:text-teal-400 border-2 border-emerald-200/50 dark:border-teal-500/30 px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-200 hover:border-emerald-300 dark:hover:border-teal-500/50 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-outline {
-    @apply bg-transparent border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 font-medium transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-900 active:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed;
-    border-radius: 0;
+    @apply glass border-2 border-emerald-300/50 dark:border-teal-500/30 text-emerald-700 dark:text-teal-300 px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-200 hover:bg-emerald-50/50 dark:hover:bg-teal-950/20 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  /* If border radius is absolutely necessary, keep it small */
   .btn-rounded {
-    border-radius: 2px;
+    @apply rounded-xl;
   }
 
-  /* Input styles */
+  /* Input styles with glassmorphism */
   .input-field {
-    @apply w-full px-4 py-3 border border-gray-300 dark:border-gray-700 bg-white dark:bg-black text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all;
-    border-radius: 0;
+    @apply w-full px-3 py-2 text-sm glass border border-gray-300/50 dark:border-gray-700/50 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:focus:ring-teal-500/30 focus:border-emerald-400 dark:focus:border-teal-400 transition-all rounded-xl;
   }
 
-  /* Card styles */
+  /* Card styles with glassmorphism */
   .card {
-    @apply bg-white dark:bg-black border border-gray-200 dark:border-gray-800 p-6;
-    border-radius: 0;
+    @apply glass p-4 rounded-xl;
   }
+
+  /* Icon styles */
+  .icon-primary {
+    @apply text-emerald-600 dark:text-teal-400;
+  }
+
+  /* Title styles */
+  .title-primary {
+    @apply bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 dark:from-teal-400 dark:via-cyan-400 dark:to-emerald-400 bg-clip-text text-transparent;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 /* Loading spinner for buttons */
@@ -56,11 +81,11 @@
   border: 2px solid transparent;
   border-top: 2px solid currentColor;
   border-radius: 50%;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   animation: spin 0.6s linear infinite;
   display: inline-block;
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 @keyframes spin {

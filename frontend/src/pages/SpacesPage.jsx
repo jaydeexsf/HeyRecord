@@ -14,7 +14,7 @@ import {
   faUser,
   faVideo,
   faFolder,
-  faSettings,
+  faCog,
   faSearch,
   faTag,
   faEye,
@@ -228,7 +228,7 @@ const SpacesPage = () => {
                     to={`/workspace/settings?space=${spaceId}`}
                     className="btn-outline flex items-center space-x-2"
                   >
-                    <FontAwesomeIcon icon={faSettings} />
+                    <FontAwesomeIcon icon={faCog} />
                     <span>Settings</span>
                   </Link>
                 </div>

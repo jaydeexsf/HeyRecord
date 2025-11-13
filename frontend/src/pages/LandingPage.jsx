@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleDarkMode } from '../store/slices/themeSlice';
+import AnimatedBackground from '../components/AnimatedBackground';
 import { 
   generateDummyTestimonials, 
   generateDummyCaseStudies,
@@ -124,53 +125,92 @@ const LandingPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Header */}
-      <header className="border-b border-gray-200 dark:border-gray-800 sticky top-0 bg-white dark:bg-black z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <FontAwesomeIcon icon={faVideo} className="text-2xl text-black dark:text-white" />
-            <span className="text-2xl font-bold text-black dark:text-white">Loom Clone</span>
-          </div>
+    <div className="min-h-screen bg-white dark:bg-[#0a0e27] relative">
+      {/* Animated Background Effects */}
+      <AnimatedBackground />
+      
+      {/* Header - Replit Style */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-[#1a1a1a] border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="w-7 h-7 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 rounded flex items-center justify-center">
+              <FontAwesomeIcon icon={faVideo} className="text-white text-xs" />
+            </div>
+            <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">HeyRecord</span>
+          </Link>
           
-          <nav className="hidden md:flex items-center space-x-6">
-            <Link to="#features" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">Features</Link>
-            <Link to="/pricing" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">Pricing</Link>
-            <Link to="/ai" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">AI Features</Link>
-            <Link to="/enterprise" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">Enterprise</Link>
-            <Link to="#faq" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">FAQ</Link>
+          {/* Center Navigation */}
+          <nav className="hidden lg:flex items-center space-x-6">
+            <Link 
+              to="#features" 
+              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            >
+              Features
+            </Link>
+            <Link 
+              to="/pricing" 
+              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            >
+              Pricing
+            </Link>
+            <Link 
+              to="/ai" 
+              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            >
+              AI Features
+            </Link>
+            <Link 
+              to="/enterprise" 
+              className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            >
+              Enterprise
+            </Link>
           </nav>
 
-          <div className="flex items-center space-x-4">
+          {/* Right Side - Auth & Theme */}
+          <div className="flex items-center space-x-3">
             <button
               onClick={() => dispatch(toggleDarkMode())}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
+              className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               <FontAwesomeIcon 
                 icon={isDarkMode ? faSun : faMoon} 
-                className="text-lg text-black dark:text-white" 
+                className="text-sm text-gray-600 dark:text-gray-400" 
               />
             </button>
             {isAuthenticated ? (
-              <Link to="/dashboard" className="btn-primary">
+              <Link 
+                to="/dashboard" 
+                className="text-sm px-4 py-2 bg-[#667eea] hover:bg-[#5568d3] text-white rounded-md transition-colors font-medium"
+              >
                 Go to Dashboard
               </Link>
             ) : (
               <>
-                <Link to="/login" className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white">
+                <Link 
+                  to="/login" 
+                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors px-3 py-2"
+                >
                   Log In
                 </Link>
-                <Link to="/signup" className="btn-primary">
-                  Try Loom for free
+                <Link 
+                  to="/signup" 
+                  className="text-sm px-4 py-2 bg-[#667eea] hover:bg-[#5568d3] text-white rounded-md transition-colors font-medium"
+                >
+                  Get started for free
                 </Link>
               </>
             )}
           </div>
         </div>
       </header>
+      
+      {/* Spacer for fixed header */}
+      <div className="h-16"></div>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 md:py-32 text-center">
+      <section className="container mx-auto px-4 py-20 md:py-32 text-center relative z-10">
         <h1 className="text-5xl md:text-7xl font-bold text-black dark:text-white mb-6">
           One video is worth a thousand words
         </h1>
@@ -202,7 +242,7 @@ const LandingPage = () => {
       </section>
 
       {/* Social Proof Section */}
-      <section className="py-12 bg-gray-50 dark:bg-gray-900 border-y border-gray-200 dark:border-gray-800">
+      <section className="py-12 bg-gray-50 dark:bg-[#111827] border-y border-gray-200 dark:border-gray-800 relative z-10">
         <div className="container mx-auto px-4">
           <p className="text-center text-gray-600 dark:text-gray-400 mb-8 text-lg">
             Millions of people across 400,000+ companies choose Loom Clone
@@ -219,10 +259,10 @@ const LandingPage = () => {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-20 bg-white dark:bg-black">
+      <section id="features" className="py-20 bg-white dark:bg-[#0a0e27] relative z-10">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3b82f6] dark:text-[#60a5fa] mb-4">
               Record once, edit effortlessly
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -235,7 +275,7 @@ const LandingPage = () => {
               <div key={index} className="card hover:shadow-lg transition-shadow">
                 <FontAwesomeIcon 
                   icon={feature.icon} 
-                  className="text-4xl text-black dark:text-white mb-4" 
+                  className="text-4xl text-[#3b82f6] dark:text-[#60a5fa] mb-4" 
                 />
                 <h3 className="text-xl font-semibold text-black dark:text-white mb-2">
                   {feature.title}
@@ -250,14 +290,14 @@ const LandingPage = () => {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section id="how-it-works" className="py-20 bg-gray-50 dark:bg-[#111827] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-12">
             How It Works
           </h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="text-center">
-              <div className="w-20 h-20 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-[#3b82f6] dark:bg-[#60a5fa] text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6">
                 1
               </div>
               <h3 className="text-2xl font-semibold text-black dark:text-white mb-3">
@@ -268,7 +308,7 @@ const LandingPage = () => {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-20 h-20 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-[#3b82f6] dark:bg-[#60a5fa] text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6">
                 2
               </div>
               <h3 className="text-2xl font-semibold text-black dark:text-white mb-3">
@@ -279,7 +319,7 @@ const LandingPage = () => {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-20 h-20 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+              <div className="w-20 h-20 bg-[#3b82f6] dark:bg-[#60a5fa] text-white flex items-center justify-center text-3xl font-bold mx-auto mb-6">
                 3
               </div>
               <h3 className="text-2xl font-semibold text-black dark:text-white mb-3">
@@ -294,9 +334,9 @@ const LandingPage = () => {
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-20 bg-white dark:bg-black">
+      <section className="py-20 bg-white dark:bg-[#0a0e27] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-4">
             Built for Hybrid Workplaces
           </h2>
           <p className="text-center text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
@@ -328,9 +368,9 @@ const LandingPage = () => {
       </section>
 
       {/* Differentiators Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section className="py-20 bg-gray-50 dark:bg-[#111827] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-12">
             Why Choose Loom Clone?
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
@@ -338,7 +378,7 @@ const LandingPage = () => {
               <div key={index} className="card text-center">
                 <FontAwesomeIcon 
                   icon={item.icon} 
-                  className="text-5xl text-black dark:text-white mb-4" 
+                  className="text-5xl text-[#3b82f6] dark:text-[#60a5fa] mb-4" 
                 />
                 <h3 className="text-xl font-semibold text-black dark:text-white mb-2">
                   {item.title}
@@ -353,10 +393,10 @@ const LandingPage = () => {
       </section>
 
       {/* AI Features Preview */}
-      <section className="py-20 bg-white dark:bg-black">
+      <section className="py-20 bg-white dark:bg-[#0a0e27] relative z-10">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3b82f6] dark:text-[#60a5fa] mb-4">
               Hit record and Loom AI will do the rest
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
@@ -385,9 +425,9 @@ const LandingPage = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section id="testimonials" className="py-20 bg-gray-50 dark:bg-[#111827] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-12">
             What Our Users Say
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -402,7 +442,7 @@ const LandingPage = () => {
                   "{testimonial.quote}"
                 </p>
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-black dark:bg-white text-white dark:text-black rounded-full flex items-center justify-center font-semibold">
+                  <div className="w-10 h-10 bg-[#3b82f6] dark:bg-[#60a5fa] text-white rounded-full flex items-center justify-center font-semibold">
                     {testimonial.name.charAt(0)}
                   </div>
                   <div>
@@ -421,9 +461,9 @@ const LandingPage = () => {
       </section>
 
       {/* Case Studies Section */}
-      <section id="case-studies" className="py-20 bg-white dark:bg-black">
+      <section id="case-studies" className="py-20 bg-white dark:bg-[#0a0e27] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-4">
             See how teams use Loom Clone
           </h2>
           <p className="text-center text-xl text-gray-600 dark:text-gray-400 mb-12">
@@ -459,9 +499,9 @@ const LandingPage = () => {
       </section>
 
       {/* Pricing Preview Section */}
-      <section id="pricing" className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section id="pricing" className="py-20 bg-gray-50 dark:bg-[#111827] relative z-10">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-4">
             Choose the plan that fits your needs
           </h2>
           <p className="text-center text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
@@ -489,8 +529,8 @@ const LandingPage = () => {
                 Try free
               </Link>
             </div>
-            <div className="card border-2 border-black dark:border-white relative">
-              <div className="absolute top-0 right-0 bg-black dark:bg-white text-white dark:text-black px-3 py-1 text-sm font-medium">
+            <div className="card border-2 border-[#3b82f6] dark:border-[#60a5fa] relative">
+              <div className="absolute top-0 right-0 bg-[#3b82f6] dark:bg-[#60a5fa] text-white px-3 py-1 text-sm font-medium">
                 Popular
               </div>
               <h3 className="text-2xl font-bold text-black dark:text-white mb-2">Business</h3>
@@ -545,9 +585,9 @@ const LandingPage = () => {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 bg-white dark:bg-black">
+      <section id="faq" className="py-20 bg-white dark:bg-[#0a0e27] relative z-10">
         <div className="container mx-auto px-4 max-w-3xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-black dark:text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#3b82f6] dark:text-[#60a5fa] mb-12">
             Frequently Asked Questions
           </h2>
           <div className="space-y-6">
@@ -567,7 +607,7 @@ const LandingPage = () => {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-20 bg-black dark:bg-white text-white dark:text-black">
+      <section className="py-20 bg-[#3b82f6] dark:bg-[#60a5fa] text-white relative z-10">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Ready to get started?
@@ -578,10 +618,10 @@ const LandingPage = () => {
           <div className="flex justify-center space-x-4">
             {!isAuthenticated && (
               <>
-                <Link to="/signup" className="btn-primary bg-white dark:bg-black text-black dark:text-white hover:opacity-90 text-lg px-8 py-4">
+                <Link to="/signup" className="bg-white text-[#3b82f6] dark:text-[#0a0e27] hover:opacity-90 text-lg px-8 py-4 font-medium transition-all duration-200">
                   Try Loom for free
                 </Link>
-                <Link to="/pricing" className="btn-secondary border-white dark:border-black text-white dark:text-black hover:bg-white hover:bg-opacity-10 text-lg px-8 py-4">
+                <Link to="/pricing" className="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 text-lg px-8 py-4 font-medium transition-all duration-200">
                   See Pricing
                 </Link>
               </>
@@ -591,13 +631,13 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-gray-800 py-12 bg-gray-50 dark:bg-gray-900">
+      <footer className="border-t border-gray-200 dark:border-gray-800 py-12 bg-gray-50 dark:bg-[#111827] relative z-10">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <FontAwesomeIcon icon={faVideo} className="text-xl text-black dark:text-white" />
-                <span className="text-xl font-bold text-black dark:text-white">Loom Clone</span>
+                <FontAwesomeIcon icon={faVideo} className="text-xl text-[#3b82f6] dark:text-[#60a5fa]" />
+                <span className="text-xl font-bold text-[#3b82f6] dark:text-[#60a5fa]">Loom Clone</span>
               </div>
               <p className="text-gray-600 dark:text-gray-400">
                 Video recording and sharing platform for teams and creators.
